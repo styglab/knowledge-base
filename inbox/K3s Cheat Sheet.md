@@ -119,19 +119,34 @@ sudo journalctl -u k3s-agent -f
 | `/var/lib/rancher/k3s/server/manifests/` | 자동 배포 Manifest |
 | `/var/lib/rancher/k3s/storage/` | 기본 Local Path Storage |
 
-### Kubeconfig 설정
+### Export the KUBECONFIG environment variable
 
 ```bash
-mkdir -p ~/.kube
-sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
-sudo chown "$(id -u):$(id -g)" ~/.kube/config
-chmod 600 ~/.kube/config
+export KUBECONFIG=/etc/rancher/k3s/k3s.yaml  
+sudo kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get pods -A
+helm ls --all-namespaces
 ```
 
-### Kubeconfig 환경변수 설정
+### Specify the location of the kubeconfig file in the command
 
 ```bash
-export KUBECONFIG=$HOME/.kube/config
+kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get pods --all-namespaces  
+helm --kubeconfig /etc/rancher/k3s/k3s.yaml ls --all-namespaces
+```
+
+### Accessing the Cluster from Outside with kubectl
+
+Copy `/etc/rancher/k3s/k3s.yaml` on your machine located outside the cluster as `~/.kube/config`. Then replace the value of the `server` field with the IP or name of your K3s server. `kubectl` can now manage your K3s cluster.
+
+```bash
+mkdir -p -m 700 "$HOME/.kube"
+
+sudo install -m 600 -o "$(id -u)" -g "$(id -g)" \
+  /etc/rancher/k3s/k3s.yaml "$HOME/.kube/config"
+
+unset KUBECONFIG
+kubectl get nodes
+
 ```
 
 ### Kubeconfig Context 확인
@@ -152,6 +167,15 @@ kubectl cluster-info dump
 > 외부 PC에서 접근하는 경우 Kubeconfig의 server 주소를
 > 접근 가능한 Server IP 또는 도메인으로 변경해야 한다.
 > Kubeconfig와 노드 연결 토큰은 Git에 저장하지 않는다.
+
+
+### install helm
+
+```bash
+sudo snap install helm --classic
+helm version --short
+helm list --all-namespaces
+```
 
 
 ## 4. Node Management
