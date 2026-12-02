@@ -177,6 +177,7 @@ helm version --short
 helm list --all-namespaces
 ```
 
+일단 호스트에 기본적으로 k3s, helm은 설치
 
 ## 4. Node Management
 
