@@ -1,0 +1,17 @@
+# Obsidian local workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# Original reference files
+library/**/*.pdf
+library/**/*.epub
+library/**/*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
