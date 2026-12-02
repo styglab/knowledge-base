@@ -179,6 +179,18 @@ helm list --all-namespaces
 
 일단 호스트에 기본적으로 k3s, helm은 설치
 
+
+#### 용량은 어디인가?
+기본 설치에서 K3s 데이터는 /var/lib/rancher/k3s에 있고, local-path로 만든 앱 볼륨은 그 아래 storage에 저장됩니다. K3s 데이터 경로 · K3s 스토리지 문서
+
+K3s 데이터가 있는 파일시스템의 총 용량과 여유 공간
+sudo df -hT /var/lib/rancher/k3s
+
+볼륨을 만들 때 사용할 실제 호스트 경로
+sudo k3s kubectl -n kube-system get configmap local-path-config \
+  -o jsonpath='{.data.config\.json}{"\n"}'
+
+
 ## 4. Node Management
 
 ### 노드 목록 조회
