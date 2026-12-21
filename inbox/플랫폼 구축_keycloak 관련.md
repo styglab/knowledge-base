@@ -2,7 +2,7 @@
 
 
 
-Keycloak 관리자 페이지에 접속하세요.
+Keycloak 관리자 페이지에 접속하세요. 
 
 1. Realm을 ai-platform으로 선택
 2. Clients 클릭
